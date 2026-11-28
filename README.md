@@ -28,6 +28,7 @@
 | [PLAN.md](PLAN.md) | 計画 |
 | [docs/MANUAL.md](docs/MANUAL.md) | 動作確認の手順書 |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | ハマりどころ |
+| [docs/COLAB_MCP.md](docs/COLAB_MCP.md) | Colab MCP エンドポイントで Colab 側を自動実行する代替ルート |
 | [docs/journal/](docs/journal/) | 試行錯誤ログ |
 | [docs/article/outline.md](docs/article/outline.md) | 記事の構成案 |
 
