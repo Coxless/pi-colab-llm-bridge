@@ -2,14 +2,15 @@
 # ローカル側セットアップ。冪等。
 #
 #   bash pi/setup.sh                 # 前提確認 + Pi 設定生成
-#   bash pi/setup.sh --install-node  # nvm で Node.js 22 を入れる（未インストール時のみ）
+#   bash pi/setup.sh --install-node  # Node.js 22 を ~/.local/opt に入れる（公式 tarball, sha256 検証）
 #   bash pi/setup.sh --install-pi    # npm -g で Pi を入れる
 #
 # 既存の ~/.pi は触らない。設定はリポジトリ直下の .pi-agent/ に生成し、
 # PI_CODING_AGENT_DIR で切り替える（pi/pi.sh が自動で設定する）。
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-PI_PKG="@earendil-works/pi-coding-agent"   # 旧 @mariozechner/pi-coding-agent は deprecated
+PI_PKG="@earendil-works/pi-coding-agent"
+PI_VERSION="${PI_VERSION:-1.7.0}"   # 検証したバージョン（旧 @mariozechner/pi-coding-agent は deprecated）
 NODE_MIN="22.19.0"
 AGENT_DIR="$REPO/.pi-agent"
 ENV_FILE="$REPO/pi/.env"
@@ -17,32 +18,50 @@ log() { echo "[setup] $*"; }
 
 ver_ge() { [[ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -1)" == "$2" ]]; }
 
-load_nvm() {
+load_node() {
+  # 1) nodejs.org 公式 tarball を ~/.local/opt に展開したもの（--install-node が入れる）
+  local d; d="$(ls -d "$HOME"/.local/opt/node-v22.*-linux-x64 2>/dev/null | sort -V | tail -1 || true)"
+  [[ -n "$d" ]] && export PATH="$d/bin:$PATH"
+  # 2) nvm
   export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
   # shellcheck disable=SC1091
-  [[ -s "$NVM_DIR/nvm.sh" ]] && . "$NVM_DIR/nvm.sh" || true
+  [[ -s "$NVM_DIR/nvm.sh" ]] && . "$NVM_DIR/nvm.sh" >/dev/null 2>&1 || true
+}
+
+install_node() {
+  # nodejs.org の公式 tarball を SHASUMS256 で検証して ~/.local/opt に展開（シェル設定は変更しない）
+  local arch; case "$(uname -m)" in x86_64) arch=x64;; aarch64|arm64) arch=arm64;; *) log "unsupported arch"; exit 1;; esac
+  local os; os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+  local v; v="$(curl -fsSL https://nodejs.org/dist/index.json | python3 -c 'import json,sys; print(next(x["version"] for x in json.load(sys.stdin) if x["version"].startswith("v22.")))')"
+  local f="node-$v-$os-$arch.tar.xz" tmp; tmp="$(mktemp -d)"
+  log "installing Node $v -> ~/.local/opt"
+  curl -fsSL -o "$tmp/$f" "https://nodejs.org/dist/$v/$f"
+  curl -fsSL -o "$tmp/SHASUMS256.txt" "https://nodejs.org/dist/$v/SHASUMS256.txt"
+  (cd "$tmp" && grep " $f\$" SHASUMS256.txt | sha256sum -c -)
+  mkdir -p "$HOME/.local/opt" && tar -xJf "$tmp/$f" -C "$HOME/.local/opt"
+  rm -rf "$tmp"
+  log "PATH に追加する場合: export PATH=\"$HOME/.local/opt/node-$v-$os-$arch/bin:\$PATH\"（pi/pi.sh は自動検出）"
 }
 
 for a in "$@"; do
   case "$a" in
     --install-node)
-      load_nvm
-      if ! command -v nvm >/dev/null 2>&1; then
-        log "installing nvm v0.40.3"
-        curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-        load_nvm
+      load_node
+      if command -v node >/dev/null && ver_ge "$(node -v | sed 's/^v//')" "$NODE_MIN"; then
+        log "node $(node -v) already installed"
+      else
+        install_node
       fi
-      nvm install 22 && nvm alias default 22
       ;;
     --install-pi)
-      load_nvm
-      npm install -g "$PI_PKG"
+      load_node
+      npm install -g "$PI_PKG@$PI_VERSION"
       ;;
   esac
 done
 
 # ---- 前提確認
-load_nvm
+load_node
 command -v python3 >/dev/null || { log "python3 が必要です"; exit 1; }
 if ! command -v node >/dev/null 2>&1; then
   log "Node.js が見つかりません。'bash pi/setup.sh --install-node' を実行してください（Node >= $NODE_MIN）"

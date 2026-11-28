@@ -87,9 +87,7 @@ COLAB_API_KEY=sk-colab-....
 
 ```bash
 # 1) Node.js 22 と Pi（未インストールの場合）
-bash pi/setup.sh --install-node     # nvm で Node 22 を導入
-exec $SHELL -l                       # PATH を反映
-bash pi/setup.sh --install-pi       # npm -g @earendil-works/pi-coding-agent
+bash pi/setup.sh --install-node --install-pi   # Node 22 を ~/.local/opt に（公式 tarball・sha256 検証）+ Pi 1.7.0
 
 # 2) .env を作って Colab の値を貼り付け
 cp pi/.env.example pi/.env

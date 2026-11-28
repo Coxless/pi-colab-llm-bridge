@@ -11,7 +11,7 @@
 1. **Colab**: `colab/pi_colab_llm_server.ipynb` を開き、T4 GPU で上から実行 → 最後に出る `COLAB_BASE_URL` / `COLAB_API_KEY` を控える
 2. **ローカル**:
    ```bash
-   bash pi/setup.sh --install-node && bash pi/setup.sh --install-pi   # 初回のみ
+   bash pi/setup.sh --install-node --install-pi                      # 初回のみ（Node 22 + Pi 1.7.0）
    cp pi/.env.example pi/.env && $EDITOR pi/.env                     # 2 行を貼り付け
    bash pi/setup.sh                                                  # 設定生成 + 疎通確認
    python3 tests/api/run_all.py                                      # API 直叩きテスト
@@ -44,12 +44,12 @@ docs/    MANUAL, TROUBLESHOOTING, journal, article
 
 | Phase | 内容 | 状態 |
 |---|---|---|
-| 0 | 下準備・Pi 仕様調査 | 調査完了 / **Node 未導入のため `pi --version` 未確認** |
+| 0 | 下準備・Pi 仕様調査 | **完了**（Node v22.23.5 / Pi 1.7.0 を導入・確認） |
 | 1 | モデルを Drive に保存 | スクリプト実装済み / Colab 未実行 |
 | 2 | Colab で OpenAI 互換サーバ | 実装済み / Colab 未実行 |
 | 3 | トンネル + ローカルから API | 実装済み・**モックで全テスト PASS** / 実機未実行 |
-| 4 | Pi と接続 | 設定生成・ラッパー実装済み / 実機未実行 |
-| 5 | エージェント能力検証 | シナリオ A1〜A11・ランナー実装済み・**偽 Pi で自己テスト済み** / 実機未実行 |
+| 4 | Pi と接続 | **本物の Pi 1.7.0 でモック相手にツール実行（streaming tool_calls → ローカル read → 回答）まで確認** / Colab 実機未実行 |
+| 5 | エージェント能力検証 | シナリオ A1〜A11・ランナー実装済み・**本物の Pi + モックでランナー動作確認（A1 PASS、複数ターン・並列ツール経路も確認）** / 実 LLM 未実行 |
 | 6 | ドキュメント | MANUAL / TROUBLESHOOTING / 記事構成 作成済み（結果は実機後に追記） |
 
 ## 結果サマリ

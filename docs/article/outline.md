@@ -26,6 +26,7 @@
 - [x] Pi の npm パッケージが移管されていた（`@mariozechner` → `@earendil-works`、Node 22.19+）
 - [x] llama.cpp は CUDA 版プレビルドを配布しているのでビルド不要だった（かもしれない → 実機で確認）
 - [x] テストハーネス自体のバグ（相対パス→誤分類）をモックで先に潰した
+- [x] Pi の json モードが stdin 待ちでハングする（`< /dev/null`）
 - [ ] Colab での CUDA 互換性
 - [ ] Qwen3 の thinking と Pi
 - [ ] Pi の compat 設定（developer ロール、max_tokens、usage in streaming）

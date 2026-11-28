@@ -187,7 +187,9 @@ def run_once(sc: dict, run_dir: Path, pi_cmd: list[str], work_root: Path) -> dic
             cmd.append("-c")
         cmd.append(prompt)
         try:
-            p = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=sc["timeout"])
+            # stdin を閉じる: 非 TTY の stdin があると Pi はパイプ入力を待ち続ける（実測）
+            p = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=sc["timeout"],
+                               stdin=subprocess.DEVNULL)
             out, err = p.stdout, p.stderr
             returncodes.append(p.returncode)
         except subprocess.TimeoutExpired as e:

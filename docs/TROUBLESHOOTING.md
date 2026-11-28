@@ -6,7 +6,7 @@ journal（`docs/journal/`）で遭遇した問題・事前に想定される問�
 
 ### `npm i -g @mariozechner/pi-coding-agent` で deprecated 警告 **[実測: 2026-11-28 調査]**
 - Pi はリポジトリが `earendil-works/pi` に移り、npm パッケージも **`@earendil-works/pi-coding-agent`** に変わった（旧パッケージは `please use @earendil-works/pi-coding-agent instead` と deprecated）
-- 新パッケージは **Node.js 22.19 以上**が必要（旧は 20.6+）。拡張の import も `@earendil-works/pi-coding-agent`
+- 新パッケージは **Node.js 22.19 以上**が必要（`bash pi/setup.sh --install-node` は公式 tarball を sha256 検証して `~/.local/opt` に入れる。`pi/pi.sh` が自動で PATH に追加）（旧は 20.6+）。拡張の import も `@earendil-works/pi-coding-agent`
 
 ### カスタムモデルが `/model` に出てこない **[想定]**
 - ドキュメント上「provider に使える認証情報が無いとカスタムモデルが `/model` に出ない場合がある」。`apiKey: "$COLAB_API_KEY"` が環境変数から解決できているか確認 → `pi/pi.sh` 経由で起動しているか（.env を読み込む）
@@ -15,7 +15,11 @@ journal（`docs/journal/`）で遭遇した問題・事前に想定される問�
 ### `baseUrl` に環境変数を書きたい **[調査]**
 - ドキュメント上、`$NAME` 補間が明記されているのは `apiKey` と `headers` のみ。`baseUrl` は `pi/setup.sh` で値を直接埋め込む方式にしている
 
-### print / json モードで止まる **[調査]**
+### `pi --mode json` / `-p` が何も出力せずに止まる **[実測: 2026-11-28]**
+- 非 TTY の stdin（バックグラウンド実行・subprocess など）が開いていると、Pi はパイプ入力を待ち続ける
+- `< /dev/null` を付ける。`tests/agent/runner.py` は `stdin=DEVNULL` で起動している
+
+### print / json モードで止まる（trust） **[調査]**
 - 非対話モードは trust プロンプトを出せない。プロジェクトローカル設定（`.pi/`）は `-a/--approve` か `-na/--no-approve` で明示。ランナーは `-na` を付けている
 - ツール実行ごとの承認プロンプトは Pi には無い（＝ bash で何でも実行できる。シナリオは使い捨てディレクトリで実行）
 

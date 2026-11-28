@@ -11,6 +11,8 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 ENV_FILE="$REPO/pi/.env"
 AGENT_DIR="$REPO/.pi-agent"
 
+NODE_DIR="$(ls -d "$HOME"/.local/opt/node-v22.*-linux-x64 2>/dev/null | sort -V | tail -1 || true)"
+[[ -n "$NODE_DIR" ]] && export PATH="$NODE_DIR/bin:$PATH"
 export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 # shellcheck disable=SC1091
 [[ -s "$NVM_DIR/nvm.sh" ]] && . "$NVM_DIR/nvm.sh" >/dev/null 2>&1 || true

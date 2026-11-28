@@ -106,8 +106,8 @@ pi-colab-llm-bridge/
 ### Phase 0: 下準備（ローカル）
 
 - [x] リポジトリ骨格（ディレクトリ、README、.gitignore、journal テンプレート）を作成
-- [ ] ローカルに Node.js 20+ をインストール（nvm 推奨）
-- [ ] `npm i -g @earendil-works/pi-coding-agent`（旧 `@mariozechner/pi-coding-agent` は deprecated）で Pi を導入し、`pi --version` を確認
+- [x] ローカルに Node.js 20+ をインストール（nvm 推奨）→ 22.23.5 を公式 tarball で導入（journal 04）
+- [x] `npm i -g @earendil-works/pi-coding-agent`（旧 `@mariozechner/pi-coding-agent` は deprecated）で Pi を導入し、`pi --version` を確認
 - [x] Pi のカスタムプロバイダ設定方法（`~/.pi/agent/models.json` の書式、`api: "openai-completions"`、`compat` オプション、設定ディレクトリを環境変数で切り替えられるか）を**最新ドキュメントで確認**して journal に記録
 - [ ] 比較用ベースライン: 可能ならローカル or 既存の API プロバイダで Pi を一度動かし、「正常時の挙動」を記録
 
