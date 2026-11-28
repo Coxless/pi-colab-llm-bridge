@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 10.1,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "read": 2
+  },
+  "tool_calls": 2,
+  "tool_errors": [],
+  "final_text": "a.txt と b.txt の違いは以下の通りです:\n\n- **バージョン**: a.txt は 2.3.0 ですが、b.txt は 2.4.0 に更新されています。\n- **機能**: \n  - a.txt には CSV 出力機能がありますが、b.txt には CSV 出力機能はなく、PDF 出力機能に置き換えられています。\n  - どちらにもダークモードとキーボードショートカットは含まれています。",
+  "usage": {
+    "input": 996,
+    "output": 186,
+    "totalTokens": 3140
+  },
+  "errors": [],
+  "failure": ""
+}

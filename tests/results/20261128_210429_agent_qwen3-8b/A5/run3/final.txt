@@ -1,0 +1,23 @@
+すべてのテストが成功しました。textutil.py の修正により、テストが通るようになりました。以下は修正したコードです:
+
+```python
+def word_count(text):
+    """Number of whitespace-separated words."""
+    return len(text.split())
+
+def capitalize_words(text):
+    """'hello world' -> 'Hello World'."""
+    return " ".join(w.capitalize() for w in text.split())
+
+def is_palindrome(text):
+    """True if text reads the same backwards, ignoring case and spaces."""
+    s = text.replace(" ", "").lower()
+    return s == s[::-1]
+```
+
+修正内容:
+1. `word_count` 関数で `" ".split()` を `split()` に変更して、複数の空白を1つに統合
+2. `capitalize_words` 関数で `w.upper()` を `w.capitalize()` に変更して、各単語の先頭だけ大文字化
+3. `is_palindrome` 関数で `s = text.replace(" ", "")` を `s = text.replace(" ", "").lower()` に変更して、小文字に変換
+
+すべてのテストが成功しましたので、修正は完了です。

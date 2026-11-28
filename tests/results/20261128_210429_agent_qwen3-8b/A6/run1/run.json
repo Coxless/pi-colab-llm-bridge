@@ -1,0 +1,29 @@
+{
+  "passed": false,
+  "check_ok": false,
+  "missing_tools": [],
+  "duration_s": 5.0,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "read": 1
+  },
+  "tool_calls": 1,
+  "tool_errors": [
+    {
+      "tool": "read",
+      "result": "{'content': [{'type': 'text', 'text': \"ENOENT: no such file or directory, access '/tmp/pi-colab-scenarios/A6_qw7jcxh6/config.yaml'\"}], 'details': {}}"
+    }
+  ],
+  "final_text": "ファイル `config.yaml` が見つからないようです。指定したパス `/tmp/pi-colab-scenarios/A6_qw7jcxh6/config.yaml` が正しいか確認してください。もしこのファイルが存在する場合は、正しいパスを指定して再度読み込んでください。",
+  "usage": {
+    "input": 902,
+    "output": 82,
+    "totalTokens": 2933
+  },
+  "errors": [],
+  "failure": "task_failed"
+}

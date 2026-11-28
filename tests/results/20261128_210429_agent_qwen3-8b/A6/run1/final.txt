@@ -1,0 +1,1 @@
+ファイル `config.yaml` が見つからないようです。指定したパス `/tmp/pi-colab-scenarios/A6_qw7jcxh6/config.yaml` が正しいか確認してください。もしこのファイルが存在する場合は、正しいパスを指定して再度読み込んでください。

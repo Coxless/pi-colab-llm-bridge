@@ -1,0 +1,5 @@
+calc.py の add 関数を修正しました。`a - b` から `a + b` に変更しました。テストを実行して正しく動作するか確認してください。
+
+```bash
+python3 -m unittest test_calc.py
+```

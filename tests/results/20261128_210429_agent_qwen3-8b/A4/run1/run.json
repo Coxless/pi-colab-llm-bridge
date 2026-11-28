@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 4.6,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "bash": 1
+  },
+  "tool_calls": 1,
+  "tool_errors": [],
+  "final_text": "このディレクトリにある .py ファイルの合計行数は 67 行です。",
+  "usage": {
+    "input": 919,
+    "output": 76,
+    "totalTokens": 2957
+  },
+  "errors": [],
+  "failure": ""
+}

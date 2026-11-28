@@ -1,0 +1,6 @@
+name: release-notes
+version: 2.4.0
+features:
+  - dark mode
+  - PDF export
+  - keyboard shortcuts

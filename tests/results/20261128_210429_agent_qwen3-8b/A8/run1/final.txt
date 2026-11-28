@@ -1,0 +1,9 @@
+The `apply_bulk_discount` function has been corrected to apply the discount correctly based on the `min_qty` threshold. The discount is now applied as a percentage off the original price, and the original items are not modified.
+
+To verify the fix, you can run the tests using the following command:
+
+```bash
+python3 -m unittest
+```
+
+This should now pass the `test_apply_bulk_discount` test. Let me know if you need further assistance!

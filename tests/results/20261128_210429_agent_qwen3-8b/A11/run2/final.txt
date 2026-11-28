@@ -1,0 +1,107 @@
+todo.py と test_todo.py が作成されました。以下はその内容です:
+
+**todo.py:**
+```python
+import json
+import sys
+import os
+
+TODO_FILE = 'todo.json'
+
+def load_todos():
+    if not os.path.exists(TODO_FILE):
+        return []
+    with open(TODO_FILE, 'r') as f:
+        return json.load(f)
+
+def save_todos(todos):
+    with open(TODO_FILE, 'w') as f:
+        json.dump(todos, f, indent=2)
+
+def add_todo(text):
+    todos = load_todos()
+    todos.append({'text': text, 'done': False})
+    save_todos(todos)
+
+def list_todos():
+    todos = load_todos()
+    for i, todo in enumerate(todos):
+        status = '[x]' if todo['done'] else '[ ]'
+        print(f'{i + 1}. {status} {todo["text"]}')
+
+def done_todo(index):
+    todos = load_todos()
+    if 1 <= index <= len(todos):
+        todos[index - 1]['done'] = True
+        save_todos(todos)
+    else:
+        print('Invalid todo number')
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2:
+        print('Usage: python3 todo.py <command>')
+        sys.exit(1)
+    command = sys.argv[1]
+    if command == 'add':
+        if len(sys.argv) < 3:
+            print('Usage: python3 todo.py add "<text>"')
+            sys.exit(1)
+        text = sys.argv[2]
+        add_todo(text)
+    elif command == 'list':
+        list_todos()
+    elif command == 'done':
+        if len(sys.argv) < 3:
+            print('Usage: python3 todo.py done <number>')
+            sys.exit(1)
+        try:
+            index = int(sys.argv[2])
+            done_todo(index)
+        except ValueError:
+            print('Invalid todo number')
+    else:
+        print('Unknown command')
+```
+
+**test_todo.py:**
+```python
+import unittest
+import os
+import json
+import sys
+import todo
+
+class TestTodoApp(unittest.TestCase):
+    def setUp(self):
+        self.todo_file = 'todo.json'
+        if os.path.exists(self.todo_file):
+            os.remove(self.todo_file)
+
+    def test_add_todo(self):
+        todo.add_todo('Test todo')
+        with open(self.todo_file, 'r') as f:
+            data = json.load(f)
+        self.assertEqual(len(data), 1)
+        self.assertEqual(data[0]['text'], 'Test todo')
+        self.assertFalse(data[0]['done'])
+
+    def test_list_todos(self):
+        todo.add_todo('Test todo')
+        todos = todo.load_todos()
+        self.assertEqual(len(todos), 1)
+        self.assertEqual(todos[0]['text'], 'Test todo')
+        self.assertFalse(todos[0]['done'])
+
+    def test_done_todo(self):
+        todo.add_todo('Test todo')
+        todo.done_todo(1)
+        todos = todo.load_todos()
+        self.assertEqual(len(todos), 1)
+        self.assertEqual(todos[0]['text'], 'Test todo')
+        self.assertTrue(todos[0]['done'])
+
+if __name__ == '__main__':
+    unittest.main()
+```
+
+この CLI TODO アプリは、`todo.py` で動作し、`todo.json` にデータを保存します。テストスクリプト `test_todo.py` は `unittest` を使って動作を確認できます。

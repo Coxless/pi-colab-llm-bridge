@@ -1,0 +1,7 @@
+todo.py と test_todo.py が作成されました。以下のコマンドでテストを実行してください:
+
+```bash
+python3 -m unittest test_todo.py
+```
+
+テストが通れば、TODO アプリは正常に動作しています。必要に応じて、CLI アプリの追加機能や改善点についてもご提案できます。

@@ -1,0 +1,1 @@
+The `apply_bulk_discount` function has been fixed and the tests are now passing. The function now correctly applies the discount as a percentage off the original price, as described in the docstring.

@@ -1,0 +1,9 @@
+The `apply_bulk_discount` function has been updated to correctly apply the discount as a percentage reduction, not as a percentage of the original price. This should make the test pass.
+
+To verify, you can run the tests using the command:
+
+```bash
+python3 -m unittest test_inventory.py
+```
+
+If the tests pass, the function is working as expected. If not, please provide the error message so I can further assist.

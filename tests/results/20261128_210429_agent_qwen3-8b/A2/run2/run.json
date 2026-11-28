@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 3.9,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "write": 1
+  },
+  "tool_calls": 1,
+  "tool_errors": [],
+  "final_text": "hello.py が作成されました。実行すると \"Hello\" と出力されます。必要であれば、実行もできます。",
+  "usage": {
+    "input": 890,
+    "output": 58,
+    "totalTokens": 2901
+  },
+  "errors": [],
+  "failure": ""
+}

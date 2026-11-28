@@ -1,0 +1,11 @@
+mathutil.py に `cube(x)` 関数が追加されました。以下はその内容です：
+
+```python
+def square(x):
+    return x ** 2
+
+def cube(x):
+    return x ** 3
+```
+
+`square(x)` はそのまま残っています。必要に応じて、これらの関数を使用するコードを実装してください。

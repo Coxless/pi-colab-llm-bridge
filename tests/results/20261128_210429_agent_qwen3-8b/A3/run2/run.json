@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 9.0,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "read": 2,
+    "edit": 1
+  },
+  "tool_calls": 3,
+  "tool_errors": [],
+  "final_text": "calc.py の add 関数を修正しました。`a - b` から `a + b` に変更しました。テストを実行して正しく動作するか確認してください。\n\n```bash\npython3 -m unittest test_calc.py\n```",
+  "usage": {
+    "input": 1173,
+    "output": 183,
+    "totalTokens": 6426
+  },
+  "errors": [],
+  "failure": ""
+}

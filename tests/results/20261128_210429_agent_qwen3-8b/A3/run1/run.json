@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 10.5,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "read": 2,
+    "edit": 1
+  },
+  "tool_calls": 3,
+  "tool_errors": [],
+  "final_text": "修正が完了しました。`calc.py` の `add` 関数は現在 `a + b` を返すようになっています。テストスクリプト `test_calc.py` を実行して、修正が正しく動作しているか確認してください。\n\n```bash\npython3 -m unittest\n```\n\n実行結果を確認して、問題がないかご確認ください。",
+  "usage": {
+    "input": 1191,
+    "output": 223,
+    "totalTokens": 6486
+  },
+  "errors": [],
+  "failure": ""
+}

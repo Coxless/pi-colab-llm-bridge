@@ -27,7 +27,9 @@
 - [x] llama.cpp は CUDA 版プレビルドを配布しているのでビルド不要だった（かもしれない → 実機で確認）
 - [x] テストハーネス自体のバグ（相対パス→誤分類）をモックで先に潰した
 - [x] Pi の json モードが stdin 待ちでハングする（`< /dev/null`）
-- [ ] Colab での CUDA 互換性
+- [x] Colab で GPU が割り当てられない / CPU ランタイムのまま実行 → プレビルドは `(none)`、ソースビルドは `CUDA Toolkit not found`
+- [x] 8B モデルが tool call 引数の JSON エスケープを誤り、llama.cpp が黙って引数を打ち切る（A11）
+- [ ] Colab での CUDA 互換性（T4 ではプレビルドがそのまま動いた？→ セル 3 の出力で確認）
 - [ ] Qwen3 の thinking と Pi
 - [ ] Pi の compat 設定（developer ロール、max_tokens、usage in streaming）
 - [ ] トンネルの安定性
@@ -35,7 +37,7 @@
 ## 5. 検証結果
 
 - 表 1: レイテンシ（TTFT / tokens/s / モデルロード時間 Drive vs /content）— `tests/results/*_api_*/latency.json`
-- 表 2: シナリオ成功率（A1〜A11 × 3）— `tests/results/*_agent_*/summary.md`
+- 表 2: シナリオ成功率（A1〜A11 × 3）— 1 回目: 8/11 OK（A4 1/3, A6 0/3, A11 0/3）— `tests/results/*_agent_*/summary.md`
 - 表 3: 失敗分類の内訳
 - （余力）モデル比較: Qwen3-8B vs Qwen3-14B vs Qwen2.5-Coder-7B
 

@@ -1,0 +1,121 @@
+todo.py と test_todo.py が作成されました。以下に各ファイルの内容を示します：
+
+### todo.py
+```python
+import json
+import sys
+import os
+
+TODO_FILE = 'todo.json'
+
+def load_todos():
+    if not os.path.exists(TODO_FILE):
+        return []
+    with open(TODO_FILE, 'r') as f:
+        return json.load(f)
+
+def save_todos(todos):
+    with open(TODO_FILE, 'w') as f:
+        json.dump(todos, f)
+
+def add_todo(text):
+    todos = load_todos()
+    todos.append({'text': text, 'done': False})
+    save_todos(todos)
+
+def list_todos():
+    todos = load_todos()
+    for i, todo in enumerate(todos):
+        status = '[x]' if todo['done'] else '[ ]'
+        print(f'{i + 1}. {status} {todo["text"]}')
+
+def done_todo(index):
+    todos = load_todos()
+    if 0 <= index - 1 < len(todos):
+        todos[index - 1]['done'] = True
+        save_todos(todos)
+    else:
+        print("Invalid todo number")
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2:
+        print("Usage: python3 todo.py <command>")
+        sys.exit(1)
+
+    command = sys.argv[1]
+
+    if command == 'add':
+        if len(sys.argv) < 3:
+            print("Usage: python3 todo.py add \"<text>\"")
+            sys.exit(1)
+        text = sys.argv[2]
+        add_todo(text)
+        print(f"Added: {text}")
+
+    elif command == 'list':
+        list_todos()
+
+    elif command == 'done':
+        if len(sys.argv) < 3:
+            print("Usage: python3 todo.py done <number>")
+            sys.exit(1)
+        try:
+            index = int(sys.argv[2])
+            done_todo(index)
+            print(f"Marked todo {index} as done")
+        except ValueError:
+            print("Invalid number")
+
+    else:
+        print(f"Unknown command: {command}")
+        sys.exit(1)
+```
+
+### test_todo.py
+```python
+import unittest
+import os
+import json
+import sys
+sys.path.append('')
+from todo import load_todos, save_todos, add_todo, list_todos
+
+class TestTodo(unittest.TestCase):
+    def setUp(self):
+        self.todo_file = 'todo.json'
+        if os.path.exists(self.todo_file):
+            os.remove(self.todo_file)
+
+    def test_add_todo(self):
+        add_todo('Test todo')
+        todos = load_todos()
+        self.assertEqual(len(todos), 1)
+        self.assertEqual(todos[0]['text'], 'Test todo')
+        self.assertFalse(todos[0]['done'])
+
+    def test_list_todos(self):
+        add_todo('First todo')
+        add_todo('Second todo')
+        todos = load_todos()
+        self.assertEqual(len(todos), 2)
+
+    def test_done_todo(self):
+        add_todo('Test todo')
+        todos = load_todos()
+        todos[0]['done'] = True
+        save_todos(todos)
+        todos = load_todos()
+        self.assertTrue(todos[0]['done'])
+
+if __name__ == '__main__':
+    unittest.main()
+```
+
+実行方法：
+
+1. `python3 todo.py add "テキスト"` で TODO を追加
+2. `python3 todo.py list` で TODO を一覧表示
+3. `python3 todo.py done <番号>` で TODO を完了にする
+4. `python3 -m unittest` でテストを実行
+
+この CLI TODO アプリは、Python の標準ライブラリのみを使用しており、シンプルで機能的です。テストも含めて動作を確認してください。

@@ -42,6 +42,12 @@ journal（`docs/journal/`）で遭遇した問題・事前に想定される問�
 - `--jinja` が無いとモデル固有のツール呼び出し書式がパースされない（30_start_server.sh では常に付与）
 - それでも駄目なら GGUF 埋め込みのテンプレートの問題。`--chat-template-file` で公式テンプレートを指定、または vLLM（`--tool-call-parser hermes`）と比較
 
+### write したファイルが途中で切れている（SyntaxError） **[実測: 2026-11-28]**
+- A11 で 3/3 回、`todo.py` が `print(f'... {todo[` で終わっていた。Pi が受け取った tool_call 引数の時点で切れており、Pi 側の問題ではない
+- 原因: モデル（Qwen3-8B）が tool call の JSON 文字列中の `"` をエスケープせずに出力 → llama.cpp のパーサがそこで文字列が閉じたものとして扱い、引数を打ち切って次の tool call に進む（エラーにならない）
+- 短い同等ケースを API で直接投げると正しく `\"` にエスケープされる（＝長い出力・2 つの tool call を連続で出すときに崩れやすい）
+- 対策候補: より大きいモデル（Qwen3-14B）、thinking 有効化、Coder 系モデル、温度を下げる。エージェント側では「書いたら実行して確認する」指示
+
 ### 応答に `<think>...</think>` が混ざる / 応答が遅い **[想定]**
 - Qwen3 の thinking。`models.yaml` の `thinking: false` で `--reasoning-budget 0 --chat-template-kwargs '{"enable_thinking":false}'` を付けて無効化
 - thinking を使う場合は `thinking: true`（`--reasoning-format deepseek` で `reasoning_content` に分離）にし、Pi 側の model 定義を `"reasoning": true` に

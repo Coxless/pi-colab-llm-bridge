@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 9.5,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "read": 2
+  },
+  "tool_calls": 2,
+  "tool_errors": [],
+  "final_text": "a.txt と b.txt の違いを箇条書きで説明します：\n\n- **バージョン番号**:  \n  a.txt は `2.3.0` ですが、b.txt は `2.4.0` となっています。\n\n- **機能の違い**:  \n  a.txt には「CSV 出力」が含まれていますが、b.txt には「CSV 出力」はなく、「PDF 出力」が追加されています。",
+  "usage": {
+    "input": 998,
+    "output": 175,
+    "totalTokens": 3131
+  },
+  "errors": [],
+  "failure": ""
+}

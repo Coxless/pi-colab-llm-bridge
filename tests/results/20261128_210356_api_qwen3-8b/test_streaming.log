@@ -1,0 +1,8 @@
+  run0: {'ttft_s': 0.477, 'total_s': 3.582, 'chunks': 110, 'completion_tokens': 111, 'prompt_tokens': 24, 'tokens_per_s': 35.7, 'finish_reason': 'stop', 'usage_in_stream': True, 'text_head': '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30'}
+  run1: {'ttft_s': 0.229, 'total_s': 3.542, 'chunks': 110, 'completion_tokens': 111, 'prompt_tokens': 24, 'tokens_per_s': 33.5, 'finish_reason': 'stop', 'usage_in_stream': True, 'text_head': '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30'}
+  run2: {'ttft_s': 0.24, 'total_s': 3.628, 'chunks': 110, 'completion_tokens': 111, 'prompt_tokens': 24, 'tokens_per_s': 32.8, 'finish_reason': 'stop', 'usage_in_stream': True, 'text_head': '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30'}
+  [PASS] 複数チャンクで届く（ストリーミングになっている） — chunks=110
+  [PASS] finish_reason が返る — stop
+  [PASS] stream_options.include_usage で usage が返る — False なら Pi の compat.supportsUsageInStreaming=false を検討
+  TTFT median=0.24s  tokens/s median=33.5
+== test_streaming: OK (3/3)

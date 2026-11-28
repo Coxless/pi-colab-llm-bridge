@@ -26,3 +26,4 @@ tests/results/**/workdir/
 
 # large raw logs
 *.log.big
+tests/results/**/sessions/
