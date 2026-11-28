@@ -41,9 +41,11 @@ def download_gguf(m: dict, verify: bool) -> None:
         # Drive に直接書き込むと遅く途中失敗もしやすいので、/content に落としてからコピーする
         tmp_dir = Path("/content/hf_tmp")
         t0 = time.time()
+        print(f"[download] start {m['repo']}/{m['file']} ({m.get('size', 0) / 1e9:.1f} GB) -> {tmp_dir}", flush=True)
         local = hf_hub_download(repo_id=m["repo"], filename=m["file"], local_dir=str(tmp_dir))
         t1 = time.time()
-        print(f"[download] {m['repo']}/{m['file']} in {t1 - t0:.0f}s")
+        print(f"[download] {m['repo']}/{m['file']} in {t1 - t0:.0f}s", flush=True)
+        print(f"[copy->drive] start (Drive への書き込みは数分〜十数分かかる) -> {dest}.partial", flush=True)
         shutil.copyfile(local, str(dest) + ".partial")
         Path(str(dest) + ".partial").rename(dest)
         print(f"[copy->drive] {dest} in {time.time() - t1:.0f}s")
