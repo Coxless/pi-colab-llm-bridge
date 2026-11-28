@@ -54,6 +54,39 @@ models:
     sampling: "--temp 0.3 --top-p 0.8 --top-k 20"
     extra_args: "-ctk q8_0 -ctv q8_0 -fa on"
 
+  # ---- 2026-11 時点の上位候補（Artificial Analysis Intelligence Index 20、journal 09）
+  # T4 の実効 VRAM 約 15GB に収めるため 3bit 量子化。OOM の場合は ctx を 8192 に下げる / extra_args に --n-cpu-moe 4 等
+
+  inkling-2-mini:
+    backend: llama.cpp
+    repo: unsloth/Inkling-2-Mini-GGUF
+    file: Inkling-2-Mini-UD-Q3_K_XL.gguf
+    sha256: e2d03e8c92ac21cff0e3309b95f40dfd27d1825184f0d2bc09db249797273639
+    size: 13631779296
+    # MoE 26B / active 5.4B。looped transformer（中間層を 3 回回す）なので active 数ほどは速くない
+    ctx: 16384
+    # 公式: 推論は最小にしても完全には無効化できない → reasoning_content に分離する（Pi 側 COLAB_REASONING=true）
+    thinking: true
+    # 公式の推奨サンプリング記載なし → GGUF / llama.cpp の既定に任せる
+    sampling: ""
+    sampling_thinking: ""
+    extra_args: "-ctk q8_0 -ctv q8_0 -fa on"
+
+  qwen3.8-27b:
+    backend: llama.cpp
+    repo: unsloth/Qwen3.8-27B-GGUF
+    file: Qwen3.8-27B-UD-IQ3_S.gguf
+    sha256: d847e2c1e4aa276e4b7b8e9ad7628050e61e165d49ab995407bc36677a6f3864
+    size: 12040883104
+    # dense 27B（Qwen3.5 系ハイブリッド注意で KV は小さめ）。T4 では 14B より遅い見込み
+    ctx: 16384
+    # 既定 OFF（Qwen3-8B で thinking ON が悪化したため）。THINKING=1 で ON 比較
+    thinking: false
+    # 公式推奨: non-thinking / thinking
+    sampling: "--temp 0.7 --top-p 0.8 --top-k 20 --min-p 0 --presence-penalty 1.5"
+    sampling_thinking: "--temp 1.0 --top-p 0.95 --top-k 20 --min-p 0"
+    extra_args: "-ctk q8_0 -ctv q8_0 -fa on"
+
   # vLLM（第2候補）。safetensors をディレクトリごと Drive に保存する。
   qwen3-8b-vllm:
     backend: vllm

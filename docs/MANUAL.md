@@ -207,12 +207,13 @@ bash tests/agent/run_scenarios.sh --label ctx16k        # 設定違いの比較�
 # thinking ON（Qwen3 の思考を有効化。応答は遅くなる）
 !cd /content/pi-colab-llm-bridge && git pull -q && THINKING=1 bash colab/scripts/30_start_server.sh
 # 別モデル（初回は Drive 保存から）: !python colab/scripts/10_download_model_to_drive.py qwen3-14b && MODEL_KEY=qwen3-14b bash colab/scripts/30_start_server.sh
+# MODEL_KEY の候補: qwen3-8b / qwen3-14b / qwen2.5-coder-7b / inkling-2-mini / qwen3.8-27b（colab/config/models.yaml）
 ```
 
 ローカル側:
 
 ```bash
-# thinking ON のとき: pi/.env に COLAB_REASONING=true（別モデルなら COLAB_MODEL / COLAB_CONTEXT_WINDOW も）
+# thinking ON のとき: pi/.env に COLAB_REASONING=true（別モデルなら COLAB_MODEL / COLAB_CONTEXT_WINDOW も。inkling-2-mini は常に推論するので true）
 bash pi/setup.sh
 bash tests/agent/run_scenarios.sh --label think      # 結果は *_agent_qwen3-8b_think/
 ```
