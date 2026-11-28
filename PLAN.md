@@ -50,7 +50,7 @@
 | モデル | **Qwen3-8B GGUF (Q4_K_M)** | Qwen2.5-Coder-7B-Instruct / Qwen3-14B (Q4) / gpt-oss-20b | ツール呼び出し性能とサイズのバランス。Apache-2.0 |
 | GPU | 無料枠 T4 | L4 / A100（Colab Pro） | まず無料枠で成立するかを見る |
 | トンネル | **cloudflared quick tunnel**（アカウント不要） | ngrok（要トークン） | 手軽さ |
-| Pi | npm グローバルインストール | — | Node.js 20+ が必要（**現在ローカルに node 未インストール**） |
+| Pi | npm グローバルインストール | — | ※2026-11-28 調査: パッケージは **`@earendil-works/pi-coding-agent`** に移管（旧名は deprecated）、**Node.js 22.19+** が必要（journal 02） |
 
 ---
 
@@ -105,10 +105,10 @@ pi-colab-llm-bridge/
 
 ### Phase 0: 下準備（ローカル）
 
-- [ ] リポジトリ骨格（ディレクトリ、README、.gitignore、journal テンプレート）を作成
+- [x] リポジトリ骨格（ディレクトリ、README、.gitignore、journal テンプレート）を作成
 - [ ] ローカルに Node.js 20+ をインストール（nvm 推奨）
-- [ ] `npm i -g @mariozechner/pi-coding-agent` で Pi を導入し、`pi --version` を確認
-- [ ] Pi のカスタムプロバイダ設定方法（`~/.pi/agent/models.json` の書式、`api: "openai-completions"`、`compat` オプション、設定ディレクトリを環境変数で切り替えられるか）を**最新ドキュメントで確認**して journal に記録
+- [ ] `npm i -g @earendil-works/pi-coding-agent`（旧 `@mariozechner/pi-coding-agent` は deprecated）で Pi を導入し、`pi --version` を確認
+- [x] Pi のカスタムプロバイダ設定方法（`~/.pi/agent/models.json` の書式、`api: "openai-completions"`、`compat` オプション、設定ディレクトリを環境変数で切り替えられるか）を**最新ドキュメントで確認**して journal に記録
 - [ ] 比較用ベースライン: 可能ならローカル or 既存の API プロバイダで Pi を一度動かし、「正常時の挙動」を記録
 
 **完了条件**: Pi がローカルで起動し、カスタムプロバイダの書き方が確定している。
