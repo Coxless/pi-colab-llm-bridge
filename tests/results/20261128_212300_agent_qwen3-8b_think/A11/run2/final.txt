@@ -1,0 +1,16 @@
+todo.py and test_todo.py have been created successfully. The CLI TODO app uses standard libraries and includes unit tests.
+
+To use:
+1. Run `python3 todo.py add "Your task"` to add tasks
+2. Run `python3 todo.py list` to view tasks
+3. Run `python3 todo.py done <number>` to mark tasks as completed
+4. Run `python3 -m unittest` to execute the tests
+
+The implementation handles:
+- JSON file operations with `json` module
+- Command parsing with `argparse`
+- Input validation for task numbers
+- Proper error handling for file operations
+- Comprehensive unit tests covering all functionality
+
+The code follows Python best practices and ensures data persistence through the todo.json file.

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 9.3,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "get_weather": 1
+  },
+  "tool_calls": 1,
+  "tool_errors": [],
+  "final_text": "東京の現在の天気は雨で、気温は13℃です。レポートコードは WX-7731 です。",
+  "usage": {
+    "input": 970,
+    "output": 166,
+    "totalTokens": 3311
+  },
+  "errors": [],
+  "failure": ""
+}

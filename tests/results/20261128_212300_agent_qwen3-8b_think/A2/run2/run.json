@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 22.0,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "write": 1,
+    "bash": 1
+  },
+  "tool_calls": 2,
+  "tool_errors": [],
+  "final_text": "hello.py が正常に実行されました。出力結果は以下の通りです:\n\n```\nHello\n```\n\n他の操作が必要な場合はいつでもお知らせください。",
+  "usage": {
+    "input": 920,
+    "output": 472,
+    "totalTokens": 5308
+  },
+  "errors": [],
+  "failure": ""
+}

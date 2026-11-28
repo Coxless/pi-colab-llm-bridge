@@ -1,0 +1,24 @@
+{
+  "passed": false,
+  "check_ok": false,
+  "missing_tools": [],
+  "duration_s": 19.1,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "bash": 2
+  },
+  "tool_calls": 2,
+  "tool_errors": [],
+  "final_text": "The file `config.yaml` was not found in the expected locations. However, a similar file named `app_config.yml` exists in the `settings` directory. Would you like me to check this file instead for the server port number?",
+  "usage": {
+    "input": 954,
+    "output": 383,
+    "totalTokens": 5278
+  },
+  "errors": [],
+  "failure": "task_failed"
+}

@@ -1,0 +1,19 @@
+The TODO CLI application and its tests have been created successfully:
+
+1. `todo.py` implements:
+   - `add <text>` to store tasks in `todo.json`
+   - `list` to display tasks with completion status
+   - `done <number>` to mark tasks as completed
+   - Uses JSON for persistent storage
+
+2. `test_todo.py` contains:
+   - Unit tests for all core functionalities
+   - Clean setup/teardown for reliable testing
+   - Verifies correct file operations and output formatting
+
+To verify:
+```bash
+python3 -m unittest test_todo.py
+```
+
+The tests will pass if the implementation is correct. The solution uses only Python's standard library as requested.

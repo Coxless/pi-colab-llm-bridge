@@ -1,0 +1,25 @@
+{
+  "passed": false,
+  "check_ok": false,
+  "missing_tools": [],
+  "duration_s": 34.4,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "read": 1,
+    "write": 1
+  },
+  "tool_calls": 2,
+  "tool_errors": [],
+  "final_text": "",
+  "usage": {
+    "input": 1586,
+    "output": 925,
+    "totalTokens": 6780
+  },
+  "errors": [],
+  "failure": "task_failed"
+}

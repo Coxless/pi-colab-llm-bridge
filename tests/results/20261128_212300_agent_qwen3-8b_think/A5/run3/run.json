@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 131.0,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "bash": 2,
+    "read": 1,
+    "edit": 2
+  },
+  "tool_calls": 5,
+  "tool_errors": [
+    {
+      "tool": "bash",
+      "result": "{'content': [{'type': 'text', 'text': 'FFF\\n======================================================================\\nFAIL: test_capitalize_words (test_textutil.TestTextutil.test_capitalize_words)\\n----------------------------------------------------------------------\\nTraceback (most recent call last"
+    },
+    {
+      "tool": "bash",
+      "result": "{'content': [{'type': 'text', 'text': '..F\\n======================================================================\\nFAIL: test_word_count (test_textutil.TestTextutil.test_word_count)\\n----------------------------------------------------------------------\\nTraceback (most recent call last):\\n  File \""
+    }
+  ],
+  "final_text": "",
+  "usage": {
+    "input": 1864,
+    "output": 2634,
+    "totalTokens": 22916
+  },
+  "errors": [],
+  "failure": ""
+}

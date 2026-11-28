@@ -1,0 +1,21 @@
+todo.py and test_todo.py have been created successfully in the current directory. Here's how to use them:
+
+**Usage:**
+```bash
+python3 todo.py add "Task text"       # Add a new task
+python3 todo.py list                 # List all tasks
+python3 todo.py done <number>        # Mark a task as completed
+```
+
+**Run tests:**
+```bash
+python3 -m unittest test_todo.py
+```
+
+The tests will verify:
+1. Tasks are correctly added to todo.json
+2. Tasks are listed with proper completion status
+3. Tasks can be marked as completed
+4. Error handling for invalid commands/numbers
+
+The implementation uses Python's standard libraries (json, os, sys) and follows the specified file structure.

@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 41.6,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "bash": 1,
+    "read": 1,
+    "write": 1
+  },
+  "tool_calls": 3,
+  "tool_errors": [],
+  "final_text": "sample.txtの内容は以下の3行で要約しました：\n\nプロジェクトケストレルの請求サービスは、夜間のcronジョブからメッセージキューを基盤とするイベント駆動型パイプラインに移行しました。発注後の請求書生成時間が約90秒に短縮されました。\n\n重複イベントの問題に対処するため、オーダーIDとバージョン番号を組み合わせたアイデンティティキーと7日間保持するデッドレターキューの重複排除テーブルを導入しました。\n\n旧cronジョブは3月3日までシャドウモードで実行され、モニタリングの整備（プライヤ担当）が未完了です。",
+  "usage": {
+    "input": 1102,
+    "output": 994,
+    "totalTokens": 8645
+  },
+  "errors": [],
+  "failure": ""
+}

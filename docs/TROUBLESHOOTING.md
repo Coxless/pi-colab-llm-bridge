@@ -48,6 +48,9 @@ journal（`docs/journal/`）で遭遇した問題・事前に想定される問�
 - 短い同等ケースを API で直接投げると正しく `\"` にエスケープされる（＝長い出力・2 つの tool call を連続で出すときに崩れやすい）
 - 対策候補: より大きいモデル（Qwen3-14B）、thinking 有効化、Coder 系モデル、温度を下げる。エージェント側では「書いたら実行して確認する」指示
 
+### thinking ON にすると最終回答が空になる **[実測: 2026-11-28]**
+- Qwen3-8B + `--reasoning-format deepseek` + Pi `reasoning: true` で、ツール結果を受け取った後のメッセージが thinking だけ（text なし）で終わることが多い（A1, A8）。エージェント用途では thinking OFF を推奨（journal 07）
+
 ### 応答に `<think>...</think>` が混ざる / 応答が遅い **[想定]**
 - Qwen3 の thinking。`models.yaml` の `thinking: false` で `--reasoning-budget 0 --chat-template-kwargs '{"enable_thinking":false}'` を付けて無効化
 - thinking を使う場合は `thinking: true`（`--reasoning-format deepseek` で `reasoning_content` に分離）にし、Pi 側の model 定義を `"reasoning": true` に
@@ -56,6 +59,10 @@ journal（`docs/journal/`）で遭遇した問題・事前に想定される問�
 - Drive マウント前に 10_download を実行していないか。`DRIVE_ROOT` が `/content/drive/MyDrive/llm-models` か確認
 
 ## トンネル
+
+### HTTP 530 / `error code: 1033` **[実測: 2026-11-28]**
+- cloudflared（quick tunnel）が落ちている。サーバ再起動のタイミングで起きたが、30_start_server.sh は cloudflared を止めないので別要因（quick tunnel 側の切断等）
+- `!pgrep -af cloudflared` で確認 → トンネルセル（40_start_tunnel.sh）を再実行。**URL が変わる**ので `pi/.env` を更新
 
 ### URL 発行直後に `curl: Could not resolve host` / HTTP 530 **[想定]**
 - quick tunnel は発行直後に DNS が浸透していないことがある。`40_start_tunnel.sh` は最大 60 秒 `/health` を待つ。ローカルの DNS キャッシュも疑う

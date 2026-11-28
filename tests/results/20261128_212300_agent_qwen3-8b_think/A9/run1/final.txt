@@ -1,0 +1,11 @@
+a.txt と b.txt の違いは以下の通りです：
+
+- **行2**:  
+  a.txt: `version: 2.3.0`  
+  b.txt: `version: 2.4.0`  
+
+- **行5**:  
+  a.txt: `  - CSV export`  
+  b.txt: `  - PDF export`  
+
+この差分は、バージョン番号の更新と機能の変更（CSVからPDFへの変更）が原因です。

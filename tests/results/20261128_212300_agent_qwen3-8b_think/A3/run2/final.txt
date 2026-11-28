@@ -1,0 +1,1 @@
+The bug in the `add` function has been fixed, and all tests in `test_calc.py` passed successfully. The function now correctly returns the sum of `a` and `b` instead of their difference. Let me know if you need further adjustments!

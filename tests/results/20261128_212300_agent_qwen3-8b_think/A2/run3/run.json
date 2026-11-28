@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 13.4,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "write": 1
+  },
+  "tool_calls": 1,
+  "tool_errors": [],
+  "final_text": "hello.py が作成されました。以下の内容です:\n\n```python\nprint(\"Hello\")\n```\n\nこのスクリプトを実行すると \"Hello\" が表示されます。必要であれば、実行方法もお教えできます。",
+  "usage": {
+    "input": 854,
+    "output": 266,
+    "totalTokens": 3284
+  },
+  "errors": [],
+  "failure": ""
+}

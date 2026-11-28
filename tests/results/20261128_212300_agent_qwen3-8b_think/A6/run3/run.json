@@ -1,0 +1,29 @@
+{
+  "passed": false,
+  "check_ok": false,
+  "missing_tools": [],
+  "duration_s": 40.4,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "bash": 2
+  },
+  "tool_calls": 2,
+  "tool_errors": [
+    {
+      "tool": "bash",
+      "result": "{'content': [{'type': 'text', 'text': 'grep: /tmp/pi-colab-scenarios/A6_4h88qd12/config.yaml: No such file or directory\\n\\n\\nCommand exited with code 2'}], 'structuredContent': {'output': 'grep: /tmp/pi-colab-scenarios/A6_4h88qd12/config.yaml: No such file or directory\\n', 'truncated': False, 'exit_"
+    }
+  ],
+  "final_text": "The file `config.yaml` was not found in the directory. The available files are:\n\n- `README.md`\n- `settings`\n\nWould you like me to check the `settings` file instead, or help you create a `config.yaml` file?",
+  "usage": {
+    "input": 899,
+    "output": 849,
+    "totalTokens": 6009
+  },
+  "errors": [],
+  "failure": "task_failed"
+}

@@ -1,0 +1,32 @@
+{
+  "passed": false,
+  "check_ok": true,
+  "missing_tools": [
+    "read",
+    "read>=2"
+  ],
+  "duration_s": 66.2,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "bash": 1
+  },
+  "tool_calls": 1,
+  "tool_errors": [
+    {
+      "tool": "bash",
+      "result": "{'content': [{'type': 'text', 'text': '2c2\\n< version: 2.3.0\\n---\\n> version: 2.4.0\\n5c5\\n<   - CSV export\\n---\\n>   - PDF export\\n\\n\\nCommand exited with code 1'}], 'structuredContent': {'output': '2c2\\n< version: 2.3.0\\n---\\n> version: 2.4.0\\n5c5\\n<   - CSV export\\n---\\n>   - PDF export\\n', 'trunc"
+    }
+  ],
+  "final_text": "a.txt と b.txt の違いは以下の通りです：\n\n- **行2**:  \n  a.txt: `version: 2.3.0`  \n  b.txt: `version: 2.4.0`  \n\n- **行5**:  \n  a.txt: `  - CSV export`  \n  b.txt: `  - PDF export`  \n\nこの差分は、バージョン番号の更新と機能の変更（CSVからPDFへの変更）が原因です。",
+  "usage": {
+    "input": 903,
+    "output": 1411,
+    "totalTokens": 5361
+  },
+  "errors": [],
+  "failure": "wrong_tool_choice"
+}

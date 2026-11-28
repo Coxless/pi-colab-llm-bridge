@@ -1,0 +1,29 @@
+{
+  "passed": false,
+  "check_ok": false,
+  "missing_tools": [],
+  "duration_s": 25.9,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "bash": 2
+  },
+  "tool_calls": 2,
+  "tool_errors": [
+    {
+      "tool": "bash",
+      "result": "{'content': [{'type': 'text', 'text': 'grep: config.yaml: No such file or directory\\n\\n\\nCommand exited with code 2'}], 'structuredContent': {'output': 'grep: config.yaml: No such file or directory\\n', 'truncated': False, 'exit_code': 2, 'wall_time_seconds': 0}, 'isError': True}"
+    }
+  ],
+  "final_text": "The file `config.yaml` was not found in the current directory. The available files are `README.md` and `settings`. Could you provide the correct path to `config.yaml` or check if the file exists elsewhere?",
+  "usage": {
+    "input": 880,
+    "output": 516,
+    "totalTokens": 5527
+  },
+  "errors": [],
+  "failure": "task_failed"
+}

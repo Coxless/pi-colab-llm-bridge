@@ -1,0 +1,13 @@
+Project Kestrel — status memo (internal)
+
+The Kestrel team migrated the billing service from a nightly cron batch to an
+event-driven pipeline built on a message queue. Invoices are now generated within
+about 90 seconds of an order instead of the next morning.
+
+The migration took six weeks. The main problem was duplicate events: the queue
+delivers at-least-once, so the team added an idempotency key (the order ID plus a
+version number) and a small deduplication table that keeps keys for 7 days.
+
+Open issues: the old cron job is still running in shadow mode for comparison and
+will be switched off on March 3rd. Monitoring for the dead-letter queue is not yet
+in place; Priya owns that task.

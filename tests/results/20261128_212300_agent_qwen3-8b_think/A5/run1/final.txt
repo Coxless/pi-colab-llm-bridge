@@ -1,0 +1,3 @@
+The tests are still failing, indicating that the edits to `textutil.py` did not take effect. This suggests that the exact matching of `oldText` was not achieved, possibly due to formatting differences.
+
+Let's directly replace the entire file content to ensure the changes are applied correctly. I'll provide the corrected `textutil.py` content below.

@@ -1,0 +1,6 @@
+The file `config.yaml` was not found in the directory. The available files are:
+
+- `README.md`
+- `settings`
+
+Would you like me to check the `settings` file instead, or help you create a `config.yaml` file?
