@@ -23,6 +23,19 @@ export LD_LIBRARY_PATH="$INSTALL_DIR/bin:${LD_LIBRARY_PATH:-}"
 
 log() { echo "[20_setup] $*"; }
 
+# 0. GPU ランタイムか（CPU ランタイムだとプレビルドは "(none)"、ソースビルドは "CUDA Toolkit not found" で失敗する）
+if ! command -v nvidia-smi >/dev/null 2>&1 || ! nvidia-smi -L >/dev/null 2>&1; then
+  log "ERROR: GPU が見えません（nvidia-smi が無い / 失敗）。"
+  log "       Colab メニュー「ランタイム → ランタイムのタイプを変更 → T4 GPU」にして、セル 0 から再実行してください。"
+  log "       （GPU 枠が無い場合は T4 を選べない・接続時に CPU になることがあります）"
+  exit 2
+fi
+log "GPU: $(nvidia-smi -L | head -1)"
+# ソースビルド用: Colab の CUDA Toolkit は /usr/local/cuda にあるが PATH に無いことがある
+if [[ -x /usr/local/cuda/bin/nvcc ]]; then
+  export PATH="/usr/local/cuda/bin:$PATH" CUDACXX=/usr/local/cuda/bin/nvcc
+fi
+
 gpu_ok() {
   # llama-server が CUDA デバイスを認識しているか
   "$BIN" --list-devices 2>&1 | tee /tmp/llama_devices.txt | grep -qi "cuda"
@@ -88,6 +101,11 @@ elif [[ "${BUILD_FROM_SOURCE:-0}" != "1" ]]; then
   fi
   if ! gpu_ok; then
     log "prebuilt binary does not see CUDA device:"; cat /tmp/llama_devices.txt || true
+    # 共有ライブラリの解決失敗が原因かを表示（libcuda.so.1 / libcublas 等）
+    for so in "$INSTALL_DIR"/bin/libggml-cuda*.so*; do
+      [[ -e "$so" ]] && { log "ldd $(basename "$so") (not found のみ):"; ldd "$so" | grep "not found" || echo "  (なし)"; }
+    done
+    command -v nvcc >/dev/null || { log "ERROR: nvcc が無いためソースビルドもできません（/usr/local/cuda を確認）"; exit 3; }
     log "falling back to source build"
     build_from_source
   fi

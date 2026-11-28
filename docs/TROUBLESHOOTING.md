@@ -25,6 +25,11 @@ journal（`docs/journal/`）で遭遇した問題・事前に想定される問�
 
 ## Colab / llama.cpp
 
+### `Available devices: (none)` → ソースビルドで `CUDA Toolkit not found` **[実測: 2026-11-28]**
+- プレビルド・cudart 重ね・ソースビルドが全部失敗する場合は、**GPU ランタイムになっていない**（CPU ランタイム）のが第一候補
+- 「ランタイム → ランタイムのタイプを変更 → T4 GPU」→ セル 0 の `nvidia-smi` に `Tesla T4` が出ることを確認してから再実行。無料枠の GPU 割当が尽きていると T4 にならないことがある
+- `20_setup_llama_cpp.sh` は冒頭で `nvidia-smi` を確認し、GPU が無ければ即エラー終了するようにした。GPU があるのに失敗する場合は、出力の `ldd ... not found` 行（足りない共有ライブラリ）を確認
+
 ### `CUDA device not detected`（プレビルドが GPU を認識しない） **[想定]**
 - Colab のドライバ / CUDA ランタイムとプレビルド（CUDA 12.8）が合わない可能性。`20_setup_llama_cpp.sh` は自動で ① cudart 同梱アーカイブを重ねる → ② ソースビルド、の順にフォールバックする
 - 強制的にソースビルド: `!BUILD_FROM_SOURCE=1 bash colab/scripts/20_setup_llama_cpp.sh`
