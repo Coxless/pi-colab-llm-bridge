@@ -1,0 +1,8 @@
+ファイル `todo.py` と `test_todo.py` が作成されました。次に、`todo.py` と `test_todo.py` をテストするために以下のコマンドを実行してください:
+
+1. `python3 todo.py add "Test task"` - TODOを追加
+2. `python3 todo.py list` - TODO一覧を表示
+3. `python3 todo.py done 1` - 最初のTODOを完了に
+4. `python3 -m unittest` - テストを実行
+
+すべてのコマンドが成功するか確認してください。何か問題があれば、お知らせください。

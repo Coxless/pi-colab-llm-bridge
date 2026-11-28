@@ -1,0 +1,10 @@
+base=https://***.trycloudflare.com model=qwen3-14b
+  [PASS] /v1/models に model id がある — ids=['qwen3-14b']
+  [PASS] chat が応答する — 23.54s text='pong'
+  [PASS] 応答に pong を含む
+  [PASS] <think> が混入しない — Qwen3 thinking OFF 確認
+  usage={'completion_tokens': 2, 'prompt_tokens': 19, 'total_tokens': 21, 'prompt_tokens_details': {'cached_tokens': 0}} tok/s(全体)=0.1
+  [PASS] system ロールが効く — 'HELLO!'
+  [PASS] API キーなしで 401 — status=401
+  [PASS] 不正キーで 401 — status=401
+== test_chat: OK (7/7)

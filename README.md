@@ -52,7 +52,7 @@ docs/    MANUAL, TROUBLESHOOTING, journal, article
 | 2 | Colab で OpenAI 互換サーバ | **T4 で稼働**（1 回目は CPU ランタイムで失敗 → 20_setup に GPU 確認を追加） |
 | 3 | トンネル + ローカルから API | **実機 19/19 PASS** |
 | 4 | Pi と接続 | **実機で会話・ツール実行 OK** |
-| 5 | エージェント能力検証 | 8B thinking OFF: 8/11、ON: 5/11。**A4・A6 が未達**（下記）→ 14B を試す |
+| 5 | エージェント能力検証 | 8B OFF: 8/11、8B ON: 5/11、14B: 8/11。**どの構成でも A4・A6 が未達** |
 | 6 | ドキュメント | MANUAL / TROUBLESHOOTING / 記事構成 作成済み（結果は実機後に追記） |
 
 ## 結果サマリ
@@ -78,5 +78,7 @@ docs/    MANUAL, TROUBLESHOOTING, journal, article
 | A11 | 実タスク | 0/3 | **NG** | write の引数 JSON 内で `"` をエスケープし損ね、llama.cpp が引数を途中で打ち切る → SyntaxError。テストも実行せず終了 |
 
 PLAN の完了条件（A1〜A9 が 2/3 以上）には **A4・A6 が未達**。
+
+**Qwen3-14B**（thinking OFF）: 8/11 OK、A4 0/3・A6 1/3 で依然未達、10.2 tokens/s → [journal 08](docs/journal/2026-11-28-08-qwen3-14b.md)。
 
 thinking ON（`--label think`）では **5/11 に悪化**（ツール結果の後に思考だけで終わり本文が空、など）→ [journal 07](docs/journal/2026-11-28-07-thinking-on.md)。

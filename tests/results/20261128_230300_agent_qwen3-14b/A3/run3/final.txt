@@ -1,0 +1,5 @@
+calc.py の add 関数のバグを修正しました。現在、add 関数は a と b の和を正しく返すようになっています。テストを実行して確認してください:
+
+```bash
+python3 -m unittest test_calc.py
+```

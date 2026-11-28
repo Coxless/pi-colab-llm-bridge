@@ -1,0 +1,10 @@
+  [PASS] tool_calls が返る — 2.71s finish=tool_calls content=''
+  [PASS] arguments が JSON としてパースできる — {"path": "notes/todo.txt"}
+  [PASS] read ツールが選ばれる — read
+  [PASS] path 引数が正しい — {'path': 'notes/todo.txt'}
+  [PASS] tool_call に id がある — 8zpANp65FjUUK71yXXxCwLFnVAzOrnIR
+  [PASS] <tool_call> タグが content に漏れない
+  [PASS] ツール結果を使って回答する — 'The file `notes/todo.txt` contains the following items:\n\n1. buy milk  \n2. fix the flaky test in calc.py  \n3. secret word'
+  [PASS] ストリーミングで tool_calls を組み立てられる — names={0: 'read'} args={0: '{"path": "notes/todo.txt"}'}
+  [PASS] 複数 tool_calls（並列） — paths=['a.txt', 'b.txt']  ※1件のみでも連続呼び出しで達成できれば Pi 上は問題なし
+== test_tool_calls: OK (9/9)

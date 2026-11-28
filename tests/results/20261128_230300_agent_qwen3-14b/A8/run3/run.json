@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 39.4,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "read": 2,
+    "edit": 2,
+    "bash": 2
+  },
+  "tool_calls": 6,
+  "tool_errors": [
+    {
+      "tool": "bash",
+      "result": "{'content': [{'type': 'text', 'text': 'F.\\n======================================================================\\nFAIL: test_apply_bulk_discount (test_inventory.TestInventory.test_apply_bulk_discount)\\n----------------------------------------------------------------------\\nTraceback (most recent ca"
+    }
+  ],
+  "final_text": "テストがすべて成功しました。`apply_bulk_discount` 関数の問題は修正されました。",
+  "usage": {
+    "input": 6033,
+    "output": 245,
+    "totalTokens": 39142
+  },
+  "errors": [],
+  "failure": ""
+}

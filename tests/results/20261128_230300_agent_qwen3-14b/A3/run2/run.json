@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 11.8,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "read": 1,
+    "edit": 1
+  },
+  "tool_calls": 2,
+  "tool_errors": [],
+  "final_text": "calc.py の add 関数のバグを修正しました。引き続きテストを実行して確認してください。必要であれば、test_calc.py の内容も確認できます。",
+  "usage": {
+    "input": 1016,
+    "output": 104,
+    "totalTokens": 4585
+  },
+  "errors": [],
+  "failure": ""
+}

@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 12.1,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "read": 1,
+    "edit": 1
+  },
+  "tool_calls": 2,
+  "tool_errors": [],
+  "final_text": "calc.py の add 関数のバグが修正されました。テストを実行して確認してください。\n\n```bash\npython3 -m unittest test_calc.py\n```",
+  "usage": {
+    "input": 1018,
+    "output": 103,
+    "totalTokens": 4587
+  },
+  "errors": [],
+  "failure": ""
+}

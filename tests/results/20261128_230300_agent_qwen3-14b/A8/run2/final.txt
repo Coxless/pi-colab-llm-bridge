@@ -1,0 +1,6 @@
+テストが成功しました。`apply_bulk_discount` 関数の問題は修正されました。以下が修正内容です：
+
+1. `price = it.price * percent / 100` を `price = it.price * (100 - percent) / 100` に変更し、割引計算を正しい方法にしました。
+2. `if it.qty > min_qty:` を `if it.qty >= min_qty:` に変更し、`min_qty` 以上で割引を適用するようにしました。
+
+これで `test_inventory.py` のテストがすべて通るようになりました。

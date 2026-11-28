@@ -1,0 +1,26 @@
+{
+  "passed": false,
+  "check_ok": true,
+  "missing_tools": [
+    "bash"
+  ],
+  "duration_s": 105.3,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "write": 2
+  },
+  "tool_calls": 2,
+  "tool_errors": [],
+  "final_text": "作成が完了しました。`todo.py` と `test_todo.py` が作成されています。`todo.py` を実行して TODO アプリを試すことができます。また、`test_todo.py` を実行してテストを確認してください。",
+  "usage": {
+    "input": 2065,
+    "output": 1125,
+    "totalTokens": 5267
+  },
+  "errors": [],
+  "failure": "wrong_tool_choice"
+}

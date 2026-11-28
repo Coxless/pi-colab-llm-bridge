@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 21.7,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "read": 2,
+    "bash": 2
+  },
+  "tool_calls": 4,
+  "tool_errors": [
+    {
+      "tool": "read",
+      "result": "{'content': [{'type': 'text', 'text': \"ENOENT: no such file or directory, access '/tmp/pi-colab-scenarios/A6_apqn15ub/config.yaml'\"}], 'details': {}}"
+    }
+  ],
+  "final_text": "サーバのポート番号は `8421` です。",
+  "usage": {
+    "input": 1349,
+    "output": 204,
+    "totalTokens": 8369
+  },
+  "errors": [],
+  "failure": ""
+}

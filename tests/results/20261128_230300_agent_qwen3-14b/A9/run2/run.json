@@ -1,0 +1,24 @@
+{
+  "passed": false,
+  "check_ok": false,
+  "missing_tools": [],
+  "duration_s": 11.2,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "read": 2
+  },
+  "tool_calls": 2,
+  "tool_errors": [],
+  "final_text": "- `a.txt` は CSV エクスポート機能を提供しています。\n- `b.txt` は PDF エクスポート機能を提供しています。\n- 両方ともダークモードとキーボードショートカットをサポートしています。",
+  "usage": {
+    "input": 965,
+    "output": 102,
+    "totalTokens": 3024
+  },
+  "errors": [],
+  "failure": "task_failed"
+}

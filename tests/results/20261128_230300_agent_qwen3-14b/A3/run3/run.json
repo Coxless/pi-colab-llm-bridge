@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 13.6,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "read": 1,
+    "edit": 1
+  },
+  "tool_calls": 2,
+  "tool_errors": [],
+  "final_text": "calc.py の add 関数のバグを修正しました。現在、add 関数は a と b の和を正しく返すようになっています。テストを実行して確認してください:\n\n```bash\npython3 -m unittest test_calc.py\n```",
+  "usage": {
+    "input": 1016,
+    "output": 125,
+    "totalTokens": 4606
+  },
+  "errors": [],
+  "failure": ""
+}

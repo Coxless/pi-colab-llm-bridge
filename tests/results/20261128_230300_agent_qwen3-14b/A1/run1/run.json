@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "check_ok": true,
+  "missing_tools": [],
+  "duration_s": 17.4,
+  "timed_out": false,
+  "returncodes": [
+    0
+  ],
+  "stderr_tail": "",
+  "tools": {
+    "read": 1
+  },
+  "tool_calls": 1,
+  "tool_errors": [],
+  "final_text": "1. Kestrelチームは請求サービスを夜間のcronバッチからイベント駆動型のパイプラインに移行し、注文から約90秒で請求書が生成されるようになりました。\n2. 移行には6週間かかり、主な問題は重複イベントで、これを解決するためにIDempotencyキーと7日間保持される重複排除テーブルが導入されました。\n3. 旧cronジョブは3月3日に停止される予定ですが、現在は比較のためにシャドウモードで稼働しています。また、デッドレターキューのモニタリングはまだ設置されていません。",
+  "usage": {
+    "input": 1586,
+    "output": 165,
+    "totalTokens": 3149
+  },
+  "errors": [],
+  "failure": ""
+}
