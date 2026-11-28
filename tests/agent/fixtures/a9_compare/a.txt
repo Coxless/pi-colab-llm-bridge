@@ -1,0 +1,6 @@
+name: release-notes
+version: 2.3.0
+features:
+  - dark mode
+  - CSV export
+  - keyboard shortcuts
