@@ -56,6 +56,10 @@ def main() -> None:
     if mode == "--json":
         print(json.dumps(m, ensure_ascii=False, indent=2))
         return
+    # 環境変数 THINKING=1/0 で models.yaml の thinking を上書き（サーバ再起動だけで比較できるように）
+    if os.environ.get("THINKING") in ("0", "1"):
+        m["thinking"] = os.environ["THINKING"] == "1"
+    sampling = m.get("sampling_thinking", m.get("sampling", "")) if m.get("thinking") else m.get("sampling", "")
     mapping = {
         "MODEL_KEY": m["key"],
         "BACKEND": m["backend"],
@@ -66,7 +70,7 @@ def main() -> None:
         "SERVED_NAME": m["served_name"],
         "CTX": str(m.get("ctx", 32768)),
         "THINKING": "1" if m.get("thinking") else "0",
-        "SAMPLING_ARGS": m.get("sampling", ""),
+        "SAMPLING_ARGS": sampling,
         "EXTRA_ARGS": m.get("extra_args", ""),
         "LLAMA_RELEASE": m["llama_release"],
         "LLAMA_ASSET": m["llama_asset"],

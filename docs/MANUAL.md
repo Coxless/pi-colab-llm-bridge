@@ -199,6 +199,24 @@ bash tests/agent/run_scenarios.sh --label ctx16k        # 設定違いの比較�
 - 失敗分類: `no_tool_use`（ツールを使わず文章だけ）/ `tool_call_json_error` / `wrong_tool_choice` / `loop`（40 回以上）/ `context_overflow` / `timeout` / `tunnel_or_connection` / `pi_error`（Pi 自体のエラー）/ `task_failed`
 - 個々の実行: `<id>/run<k>/` に `events_turn*.jsonl`（Pi の生イベント）、`final.txt`、`check.log`、`stderr.txt`、`run.json`、`workdir_final/`（作業後のファイル）
 
+### 5.4 設定を変えて比較する（thinking ON / 別モデル）
+
+トンネルはそのまま（URL も変わらない）で、Colab 側のサーバだけ再起動する。新しいセルで:
+
+```python
+# thinking ON（Qwen3 の思考を有効化。応答は遅くなる）
+!cd /content/pi-colab-llm-bridge && git pull -q && THINKING=1 bash colab/scripts/30_start_server.sh
+# 別モデル（初回は Drive 保存から）: !python colab/scripts/10_download_model_to_drive.py qwen3-14b && MODEL_KEY=qwen3-14b bash colab/scripts/30_start_server.sh
+```
+
+ローカル側:
+
+```bash
+# thinking ON のとき: pi/.env に COLAB_REASONING=true（別モデルなら COLAB_MODEL / COLAB_CONTEXT_WINDOW も）
+bash pi/setup.sh
+bash tests/agent/run_scenarios.sh --label think      # 結果は *_agent_qwen3-8b_think/
+```
+
 ---
 
 ## 6. 片付け

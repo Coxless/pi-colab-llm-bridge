@@ -17,7 +17,7 @@
         {
           "id": "__COLAB_MODEL__",
           "name": "__COLAB_MODEL__ (Colab)",
-          "reasoning": false,
+          "reasoning": __COLAB_REASONING__,
           "input": ["text"],
           "contextWindow": __COLAB_CONTEXT_WINDOW__,
           "maxTokens": __COLAB_MAX_TOKENS__,

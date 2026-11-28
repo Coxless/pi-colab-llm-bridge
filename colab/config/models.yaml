@@ -21,10 +21,12 @@ models:
     sha256: d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
     size: 5027783488
     ctx: 32768
-    # Qwen3 は thinking モデル。Pi 側の扱いを単純にするため既定で OFF
+    # Qwen3 は thinking モデル。Pi 側の扱いを単純にするため既定で OFF（`THINKING=1 bash colab/scripts/30_start_server.sh` で一時的に ON）
     thinking: false
     # 公式推奨（non-thinking）: temp 0.7 / top_p 0.8 / top_k 20
     sampling: "--temp 0.7 --top-p 0.8 --top-k 20 --min-p 0"
+    # thinking ON 時（THINKING=1）の公式推奨
+    sampling_thinking: "--temp 0.6 --top-p 0.95 --top-k 20 --min-p 0"
     extra_args: "-ctk q8_0 -ctv q8_0 -fa on"
 
   qwen3-14b:
@@ -37,6 +39,8 @@ models:
     ctx: 16384
     thinking: false
     sampling: "--temp 0.7 --top-p 0.8 --top-k 20 --min-p 0"
+    # thinking ON 時（THINKING=1）の公式推奨
+    sampling_thinking: "--temp 0.6 --top-p 0.95 --top-k 20 --min-p 0"
     extra_args: "-ctk q8_0 -ctv q8_0 -fa on"
 
   qwen2.5-coder-7b:

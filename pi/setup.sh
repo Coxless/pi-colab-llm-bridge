@@ -84,7 +84,7 @@ if [[ ! -f "$ENV_FILE" ]]; then
 fi
 # shellcheck disable=SC1090
 set -a; . "$ENV_FILE"; set +a
-: "${COLAB_MODEL:=qwen3-8b}" "${COLAB_CONTEXT_WINDOW:=32768}" "${COLAB_MAX_TOKENS:=8192}"
+: "${COLAB_MODEL:=qwen3-8b}" "${COLAB_CONTEXT_WINDOW:=32768}" "${COLAB_MAX_TOKENS:=8192}" "${COLAB_REASONING:=false}"
 COLAB_BASE_URL="${COLAB_BASE_URL%/}"; COLAB_BASE_URL="${COLAB_BASE_URL%/v1}"
 [[ "$COLAB_BASE_URL" == *xxxx* || -z "${COLAB_API_KEY:-}" ]] && { log "pi/.env が未記入です"; exit 1; }
 
@@ -94,6 +94,7 @@ sed -e "s|__COLAB_BASE_URL__|$COLAB_BASE_URL|" \
     -e "s|__COLAB_MODEL__|$COLAB_MODEL|g" \
     -e "s|__COLAB_CONTEXT_WINDOW__|$COLAB_CONTEXT_WINDOW|" \
     -e "s|__COLAB_MAX_TOKENS__|$COLAB_MAX_TOKENS|" \
+    -e "s|__COLAB_REASONING__|$COLAB_REASONING|" \
     "$REPO/pi/models.json.template" > "$AGENT_DIR/models.json"
 python3 - "$AGENT_DIR/settings.json" "$COLAB_MODEL" <<'EOF'
 import json, sys, pathlib
