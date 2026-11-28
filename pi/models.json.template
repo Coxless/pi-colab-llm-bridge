@@ -1,0 +1,29 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "colab": {
+      "name": "Colab (llama.cpp)",
+      "baseUrl": "__COLAB_BASE_URL__/v1",
+      "api": "openai-completions",
+      "apiKey": "$COLAB_API_KEY",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsStore": false,
+        "supportsReasoningEffort": false,
+        "supportsUsageInStreaming": true,
+        "maxTokensField": "max_tokens"
+      },
+      "models": [
+        {
+          "id": "__COLAB_MODEL__",
+          "name": "__COLAB_MODEL__ (Colab)",
+          "reasoning": false,
+          "input": ["text"],
+          "contextWindow": __COLAB_CONTEXT_WINDOW__,
+          "maxTokens": __COLAB_MAX_TOKENS__,
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+        }
+      ]
+    }
+  }
+}
