@@ -81,6 +81,21 @@ COLAB_API_KEY=sk-colab-....
 - **URL は起動のたびに変わります**（ローカルの `.env` の `COLAB_BASE_URL` だけ書き換えればよい）
 - Drive → `/content` にコピーしてからロードする方式と比較したい場合は、セル 0 の `COPY_TO_LOCAL = "1"` にしてセル 4 を再実行し、`ready in` の秒数を比べる
 
+### 3.1 控えておくもの（journal・記事用）
+
+Colab 側は手動実行なので、次の出力を `docs/journal/` に貼れるよう控えておく（URL・キーは貼らない）。
+
+| セル | 控えるもの |
+|---|---|
+| 0 | `nvidia-smi` の GPU 名・ドライバ / CUDA バージョン |
+| 2 | 初回のダウンロード・Drive コピーにかかった時間、2 回目の `[skip]` 表示 |
+| 3 | `CUDA device OK` か、cudart 重ね / ソースビルドにフォールバックしたか |
+| 4 | `ready in XXs (model load from drive|local)` の秒数、起動ログのエラー（あれば `/content/logs/server_latest.log` 抜粋） |
+| 5 | `50_healthcheck.py` の PASS / WARN / FAIL 一覧 |
+| 6 | トンネル確立までの時間、`/health` 待ちのリトライ回数 |
+
+セッションが切れた・GPU が割り当てられなかった等も、起きた時刻と症状を記録する。
+
 ---
 
 ## 4. ローカル側の設定

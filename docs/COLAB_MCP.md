@@ -1,4 +1,8 @@
-# Colab MCP エンドポイント経由で Colab 側を自動実行する（代替ルート）
+# Colab MCP エンドポイント経由で Colab 側を自動実行する（参考・不採用）
+
+> **2026-11-28 決定: このルートは採用しない。** Colab 側は [MANUAL.md](MANUAL.md) どおりノートブックを手動で実行する。
+> 理由: ① OAuth（colaboratory scope）・GCP quota project・`headersHelper` の初期設定が手動実行より重い ② API ランタイムで `drive.mount()` が使える保証がなく PLAN のゴール 2（Drive から読み込み）と衝突しうる ③ 課金（Google AI Pro 付属のコンピューティングユニットで賄えるか）が公式ドキュメントで明記されていない。
+> 調査結果の記録として残す。`tools/colab_mcp_headers.py` も未使用（将来再検討する場合用）。
 
 2026-11-17 に公開された Google 公式のホスト型 MCP エンドポイント `https://colaboratory.googleapis.com/mcp` を使うと、ノートブックを手で開かずに Claude Code（など MCP クライアント）から Colab ランタイムの作成・コード実行ができる。これを使って PLAN.md の Phase 2〜5 をエージェント側で自動実行するための手順。
 

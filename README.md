@@ -8,6 +8,8 @@
 
 ## 最短手順
 
+Colab 側は**ノートブックを手動で実行**する（Colab MCP 経由の自動実行は検討したが不採用。理由は [journal 05](docs/journal/2026-11-28-05-decision-manual-colab.md)）。
+
 1. **Colab**: `colab/pi_colab_llm_server.ipynb` を開き、T4 GPU で上から実行 → 最後に出る `COLAB_BASE_URL` / `COLAB_API_KEY` を控える
 2. **ローカル**:
    ```bash
@@ -28,7 +30,7 @@
 | [PLAN.md](PLAN.md) | 計画 |
 | [docs/MANUAL.md](docs/MANUAL.md) | 動作確認の手順書 |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | ハマりどころ |
-| [docs/COLAB_MCP.md](docs/COLAB_MCP.md) | Colab MCP エンドポイントで Colab 側を自動実行する代替ルート |
+| [docs/COLAB_MCP.md](docs/COLAB_MCP.md) | （参考・不採用）Colab MCP エンドポイントで Colab 側を自動実行する案 |
 | [docs/journal/](docs/journal/) | 試行錯誤ログ |
 | [docs/article/outline.md](docs/article/outline.md) | 記事の構成案 |
 
